@@ -1,0 +1,12 @@
+# Legacy Smithery launch config, kept for tools that still read it.
+# Smithery's current publish flow does not use this file; see DIRECTORY-SUBMISSIONS.md.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |-
+    (config) => ({
+      command: 'uvx',
+      args: ['--from', 'git+https://github.com/quantkit-co/auditbot-mcp', 'auditbot-mcp']
+    })

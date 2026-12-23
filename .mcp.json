@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "auditbot": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/quantkit-co/auditbot-mcp", "auditbot-mcp"]
+    }
+  }
+}

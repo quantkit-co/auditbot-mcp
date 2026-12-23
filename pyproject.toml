@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "auditbot-mcp"
+version = "0.1.0"
+description = "Local read-only money & concurrency audit for Stripe / Supabase / Postgres repos, over MCP stdio."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AuditBot" }]
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.4,<3"]
+keywords = ["mcp", "stripe", "supabase", "postgres", "audit", "idempotency", "race-condition"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://ai-app-audit.pages.dev"
+Repository = "https://github.com/quantkit-co/auditbot-mcp"
+
+[project.scripts]
+auditbot-mcp = "auditbot_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auditbot_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "scripts", "README.md", "LICENSE", "pyproject.toml", "server.json", "smithery.yaml", "DIRECTORY-SUBMISSIONS.md", ".mcp.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
